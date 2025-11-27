@@ -1,0 +1,80 @@
+{
+  "executive_kpis": {
+    "total_incidents": 42,
+    "slo_compliance": 99.95,
+    "ticket_sla_compliance": 98.2,
+    "next_maintenance": "2025-11-30 02:00 UTC"
+  },
+  "reliability_metrics": {
+    "slo_gauge": 99.95,
+    "uptime_trend": {
+      "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "data": [99.99, 99.95, 99.90, 99.98, 99.99, 100.00, 99.95]
+    }
+  },
+  "incident_management": {
+    "severity_counts": {
+      "Sev1": 2,
+      "Sev2": 5,
+      "Sev3": 15,
+      "Sev4": 20
+    },
+    "root_cause_distribution": {
+      "Code Bug": 40,
+      "Config Error": 25,
+      "Infra Failure": 15,
+      "External Dependency": 10,
+      "Human Error": 10
+    },
+    "top_systems": {
+      "labels": ["Payment Gateway", "User Auth", "Search Service", "Inventory DB", "Notification Svc"],
+      "data": [12, 8, 6, 5, 3]
+    }
+  },
+  "alerting_and_monitoring": {
+    "sla_breach_heatmap": [
+      {"hour": 0, "day": "Mon", "value": 0}, {"hour": 1, "day": "Mon", "value": 0},
+      {"hour": 12, "day": "Mon", "value": 5}, {"hour": 13, "day": "Mon", "value": 2},
+      {"hour": 0, "day": "Tue", "value": 0}, {"hour": 12, "day": "Tue", "value": 1}
+    ]
+  },
+  "infra_and_platform_health": {
+    "utilization_trend": {
+      "labels": ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00"],
+      "cpu": [45, 42, 60, 75, 65, 50],
+      "memory": [60, 60, 65, 70, 68, 62],
+      "disk": [55, 55, 56, 57, 58, 59]
+    },
+    "pod_status": {
+      "Running": 145,
+      "Pending": 5,
+      "Failed": 2,
+      "CrashLoopBackOff": 1
+    }
+  },
+  "ticketing_metrics": {
+    "tickets_by_priority": {
+      "P1": 5,
+      "P2": 12,
+      "P3": 45,
+      "P4": 80
+    },
+    "sla_breach_tickets": 15,
+    "tickets_by_application": {
+      "App A": 30,
+      "App B": 25,
+      "App C": 15,
+      "App D": 10
+    }
+  },
+  "application_kpis": {
+    "transactions_per_hour": {
+      "labels": ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00"],
+      "data": [1200, 1500, 2200, 2800, 3000, 2900]
+    },
+    "failed_transactions": {
+      "labels": ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00"],
+      "data": [5, 8, 12, 15, 10, 8]
+    }
+  }
+}

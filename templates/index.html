@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRE Service Delivery Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Service Delivery Dashboard <span class="subtitle">Production Support / SRE</span></h1>
+            <div class="controls">
+                <span class="status-indicator online">System Operational</span>
+                <span id="last-updated">Last Updated: Now</span>
+            </div>
+        </header>
+
+        <!-- Executive KPIs -->
+        <section class="kpi-section">
+            <div class="kpi-card">
+                <h3>Total Incidents</h3>
+                <div class="kpi-value" id="kpi-incidents">--</div>
+                <div class="kpi-trend down">▼ 5% vs last week</div>
+            </div>
+            <div class="kpi-card">
+                <h3>SLO Compliance</h3>
+                <div class="kpi-value" id="kpi-slo">--%</div>
+                <div class="kpi-trend up">▲ 0.05%</div>
+            </div>
+            <div class="kpi-card">
+                <h3>Ticket SLA Compliance</h3>
+                <div class="kpi-value" id="kpi-ticket-sla">--%</div>
+                <div class="kpi-trend stable">− Stable</div>
+            </div>
+            <div class="kpi-card">
+                <h3>Next Maintenance</h3>
+                <div class="kpi-value small" id="kpi-maintenance">--</div>
+            </div>
+        </section>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Reliability Metrics -->
+            <div class="grid-item reliability">
+                <h2>Reliability Metrics</h2>
+                <div class="chart-container">
+                    <canvas id="uptimeChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Incident Management -->
+            <div class="grid-item incidents">
+                <h2>Incident Management</h2>
+                <div class="chart-row">
+                    <div class="chart-half">
+                        <canvas id="severityChart"></canvas>
+                    </div>
+                    <div class="chart-half">
+                        <canvas id="rootCauseChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Systems (Pareto) -->
+            <div class="grid-item top-systems">
+                <h2>Top Incident-Causing Systems</h2>
+                <div class="chart-container">
+                    <canvas id="topSystemsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Infra Health -->
+            <div class="grid-item infra">
+                <h2>Infrastructure Health</h2>
+                <div class="chart-container">
+                    <canvas id="infraChart"></canvas>
+                </div>
+            </div>
+
+             <!-- Pod Status -->
+             <div class="grid-item pods">
+                <h2>Pod Status</h2>
+                <div class="chart-container">
+                    <canvas id="podStatusChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Ticketing -->
+            <div class="grid-item ticketing">
+                <h2>Ticketing Metrics</h2>
+                <div class="chart-container">
+                    <canvas id="ticketingPriorityChart"></canvas>
+                </div>
+            </div>
+
+            <!-- App KPIs -->
+            <div class="grid-item app-kpis">
+                <h2>Application KPIs</h2>
+                <div class="chart-container">
+                    <canvas id="appTransactionsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
