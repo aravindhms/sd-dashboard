@@ -1,0 +1,31 @@
+{
+    "severity_counts": {
+        "Sev1": 2,
+        "Sev2": 5,
+        "Sev3": 15,
+        "Sev4": 20
+    },
+    "root_cause_distribution": {
+        "Code Bug": 40,
+        "Config Error": 25,
+        "Infra Failure": 15,
+        "External Dependency": 10,
+        "Human Error": 10
+    },
+    "top_systems": {
+        "labels": [
+            "Payment Gateway",
+            "User Auth",
+            "Search Service",
+            "Inventory DB",
+            "Notification Svc"
+        ],
+        "data": [
+            12,
+            8,
+            6,
+            5,
+            6
+        ]
+    }
+}

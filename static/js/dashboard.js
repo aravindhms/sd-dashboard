@@ -1,11 +1,37 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     fetchData();
 });
 
 async function fetchData() {
     try {
-        const response = await fetch('/api/data');
-        const data = await response.json();
+        const [
+            kpisRes,
+            reliabilityRes,
+            incidentsRes,
+            alertsRes,
+            infraRes,
+            ticketingRes,
+            appKpisRes
+        ] = await Promise.all([
+            fetch('/api/kpis'),
+            fetch('/api/reliability'),
+            fetch('/api/incidents'),
+            fetch('/api/alerts'),
+            fetch('/api/infra'),
+            fetch('/api/ticketing'),
+            fetch('/api/app-kpis')
+        ]);
+
+        const data = {
+            executive_kpis: await kpisRes.json(),
+            reliability_metrics: await reliabilityRes.json(),
+            incident_management: await incidentsRes.json(),
+            alerting_and_monitoring: await alertsRes.json(),
+            infra_and_platform_health: await infraRes.json(),
+            ticketing_metrics: await ticketingRes.json(),
+            application_kpis: await appKpisRes.json()
+        };
+
         updateDashboard(data);
     } catch (error) {
         console.error('Error fetching data:', error);
@@ -164,13 +190,24 @@ function initCharts(data) {
     });
 
     // 6. Pod Status
+    const podStatusColors = {
+        'Running': '#10b981', // Green
+        'Failed': '#ef4444',  // Red
+        'Pending': '#f59e0b', // Orange
+        'CrashLoopBackOff': '#6b7280' // Grey
+    };
+
+    const podLabels = Object.keys(data.infra_and_platform_health.pod_status);
+    const podData = Object.values(data.infra_and_platform_health.pod_status);
+    const podBackgroundColors = podLabels.map(label => podStatusColors[label] || '#cccccc');
+
     new Chart(document.getElementById('podStatusChart'), {
         type: 'doughnut',
         data: {
-            labels: Object.keys(data.infra_and_platform_health.pod_status),
+            labels: podLabels,
             datasets: [{
-                data: Object.values(data.infra_and_platform_health.pod_status),
-                backgroundColor: ['#10b981', '#f59e0b', '#ef4444', '#6b7280']
+                data: podData,
+                backgroundColor: podBackgroundColors
             }]
         },
         options: noScaleOptions

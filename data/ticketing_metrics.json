@@ -1,0 +1,15 @@
+{
+    "tickets_by_priority": {
+        "P1": 5,
+        "P2": 12,
+        "P3": 45,
+        "P4": 80
+    },
+    "sla_breach_tickets": 45,
+    "tickets_by_application": {
+        "App A": 30,
+        "App B": 25,
+        "App C": 15,
+        "App D": 10
+    }
+}

@@ -2,6 +2,10 @@
 
 A real-time dashboard for Production Support and Site Reliability Engineering (SRE) teams to monitor system health, incidents, and key performance indicators.
 
+## Screenshot
+
+![Dashboard Screenshot](screenshots/dashboard.png)
+
 ## Features
 
 - **Executive KPIs**: High-level view of total incidents, SLO compliance, and SLA metrics.
@@ -41,10 +45,26 @@ A real-time dashboard for Production Support and Site Reliability Engineering (S
 
 ## Project Structure
 
-- `app.py`: Main Flask application entry point.
-- `data/mock_data.json`: JSON file containing mock data for the dashboard.
+- `app.py`: Main Flask application with separate API endpoints for each data source.
+- `data/`: Directory containing separate JSON files for each dashboard section:
+  - `executive_kpis.json`: Executive-level KPIs
+  - `reliability_metrics.json`: System reliability data
+  - `incident_management.json`: Incident tracking data
+  - `infra_and_platform_health.json`: Infrastructure metrics
+  - `ticketing_metrics.json`: Support ticket data
+  - `application_kpis.json`: Application performance metrics
 - `static/`: Contains CSS and JavaScript files.
 - `templates/`: Contains HTML templates.
+
+## API Endpoints
+
+- `/api/kpis` - Executive KPIs
+- `/api/reliability` - Reliability metrics
+- `/api/incidents` - Incident management data
+- `/api/alerts` - Alerting and monitoring data
+- `/api/infra` - Infrastructure health metrics
+- `/api/ticketing` - Ticketing metrics
+- `/api/app-kpis` - Application KPIs
 
 ## Contributing
 

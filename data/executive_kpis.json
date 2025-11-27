@@ -1,0 +1,6 @@
+{
+    "total_incidents": 42,
+    "slo_compliance": 99.95,
+    "ticket_sla_compliance": 97,
+    "next_maintenance": "2025-11-30 02:00 UTC"
+}
